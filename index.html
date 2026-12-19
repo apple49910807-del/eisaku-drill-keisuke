@@ -39,7 +39,7 @@ async function unlock(pw){
   const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
   window.__PRKEY=key;
   const html=new TextDecoder().decode(pt);
-  document.open(); document.write(html); document.close();
+  document.open(); document.write(html.replace(/<meta name="apple-mobile-web-app-status-bar-style"[^>]*>/g,'')+"<style>/*top-fix*/@media (display-mode: standalone){html{scroll-padding-top:150px}body{margin-top:0}.wrap{padding-top:0!important}.wrap>header{position:sticky;top:0;z-index:30;background:var(--bg);margin-inline:calc(50% - 50vw);padding-inline:calc(50vw - 50%);padding-top:calc(10px + env(safe-area-inset-top))}.wrap>header h1{font-size:22px}.rail,.g-memo{top:150px!important}}<\/style>"); document.close();
 }
 return unlock;
 })();
